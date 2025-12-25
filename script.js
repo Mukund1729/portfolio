@@ -1,0 +1,1 @@
+const navToggle=document.getElementById('nav-toggle');const nav=document.getElementById('nav');if(navToggle){navToggle.addEventListener('click',()=>{const visible=nav.style.display==='flex';nav.style.display=visible?'none':'flex';})}
