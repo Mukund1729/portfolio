@@ -1,6 +1,7 @@
 @use './components/_header.module' as header;
 @use './components/_about.module' as about;
 @use './components/_work.module' as work;
+@use './components/_experience.module' as experience;
 
 :root {
   --bg: #08080a;           /* Deep near-black base */

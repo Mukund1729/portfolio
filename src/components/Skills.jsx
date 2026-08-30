@@ -5,55 +5,64 @@ import { fadeInUp } from '../utils/motionVariants';
 
 const skillCategories = [
   {
-    category: 'Programming Languages',
-    skills: ['C', 'C++', 'JavaScript', 'TypeScript', 'Python', 'Java']
+    category: 'Languages',
+    skills: 'C · C++ · Java · JavaScript · Python · TypeScript · SQL · Go · Ruby'
   },
   {
-    category: 'Frontend Development',
-    skills: ['React', 'Angular', 'Svelte', 'Vue.js', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS', 'SCSS']
+    category: 'Backend',
+    skills: 'Node.js · Express.js · Spring Boot · FastAPI · REST APIs'
   },
   {
-    category: 'Backend Development',
-    skills: ['Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'GraphQL', 'JWT Authentication']
+    category: 'Frontend',
+    skills: 'HTML · CSS · React.js · Next.js · Redux.js · Angular · Tailwind CSS'
   },
   {
-    category: 'Database Management',
-    skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'Firebase', 'SQL']
+    category: 'Database',
+    skills: 'PostgreSQL · MongoDB · MySQL · Redis · Qdrant · pgvector'
   },
   {
-    category: 'AI & GenAI',
-    skills: ['LLMs (GPT, Claude)', 'Prompt Engineering', 'LangChain', 'TensorFlow', 'Fine-tuning']
+    category: 'AI / GenAI',
+    skills: 'LLM Integration · LangChain · RAG · Prompt Engineering · Generative AI'
   },
   {
-    category: 'Deployment & DevOps',
-    skills: ['Docker', 'Kubernetes', 'Vercel', 'Netlify', 'Heroku', 'Render', 'AWS']
+    category: 'DevOps / Cloud',
+    skills: 'Git · Docker · Kubernetes · CI/CD · LangSmith · AWS S3 · Vercel · Render'
   },
   {
-    category: 'Tools & Others',
-    skills: ['Git', 'GitHub', 'Yarn', 'NPM', 'Postman', 'CI/CD', 'Responsive Design']
+    category: 'Systems',
+    skills: 'Microservices · Event-driven Architecture · JWT · Agile · System Design'
   }
 ];
 
 const Skills = () => (
   <section id="skills" className={styles.skills}>
-    <div className={styles.inner}>
-      <motion.h2 initial="hidden" animate="visible" variants={fadeInUp}>Technical Skills</motion.h2>
-      <motion.p className={styles.lead} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.1 } }}>
-        Production-focused technologies and tools across the full stack.
-      </motion.p>
+    <div className="container">
+      
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={fadeInUp}
+      >
+        <span className="section-mono-title">05 / Technical Stack</span>
+        <h2 className={styles.title}>Technologies</h2>
+      </motion.div>
 
-      <motion.div className={styles.grid} initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>
+      <motion.div 
+        className={styles.grid}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+      >
         {skillCategories.map((cat) => (
           <motion.div key={cat.category} className={styles.category} variants={fadeInUp}>
-            <h3>{cat.category}</h3>
-            <div className={styles.tagGroup}>
-              {cat.skills.map((skill) => (
-                <span key={skill} className={styles.tag}>{skill}</span>
-              ))}
-            </div>
+            <h3 className={styles.categoryName}>// {cat.category}</h3>
+            <p className={styles.skillsText}>{cat.skills}</p>
           </motion.div>
         ))}
       </motion.div>
+
     </div>
   </section>
 );

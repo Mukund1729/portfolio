@@ -2,93 +2,76 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import styles from '../styles/components/_about.module.scss';
 import { fadeInUp } from '../utils/motionVariants';
-import { EngineerIcon, ProblemSolverIcon, CreativeIcon } from './CardIcons';
 
-// About: engineered to be recruiter-friendly and concise. Emphasize engineering + creativity.
-// Now includes meaningful visual cards with SVG icons.
 const About = () => (
   <section id="about" className={styles.about}>
-    <div className={styles.container}>
-      <motion.h2 initial="hidden" animate="visible" variants={fadeInUp}>
-        About Me
-      </motion.h2>
-
-      <motion.div className={styles.intro} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.08 } }}>
-        <p>
-          I'm <strong>Mukund Mangal</strong> — a Full Stack Developer and Generative AI Engineer specializing in building production-ready web and AI systems. With a strong competitive programming background (Codeforces Expert, 1656 rating) and hands-on experience across MERN, Spring Boot, and LLM-powered applications, I combine algorithmic problem-solving with practical system design.
-        </p>
-        <p>
-          I excel at architecting scalable backends, building intuitive frontends, and integrating cutting-edge AI into real-world products. Whether it's optimizing database queries, implementing REST/GraphQL APIs, or fine-tuning LLMs for specific use cases, I'm driven to deliver solutions that are both technically sound and user-focused.
-        </p>
+    <div className="container">
+      
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={fadeInUp}
+      >
+        <span className="section-mono-title">03 / About Me</span>
+        <h2 className={styles.title}>A little about me.</h2>
       </motion.div>
 
-      <motion.div className={styles.grid} initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.06 } } }}>
+      <motion.p 
+        className={styles.introText}
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+      >
+        I like building things that sit somewhere between engineering and creativity.
+      </motion.p>
+
+      <motion.p 
+        className={styles.subText}
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+      >
+        I am a software developer specializing in backend systems, distributed architectures, and applied AI. I enjoy designing clean REST APIs, writing secure code, and experimenting with hybrid vector retrieval pipelines. Beyond programming, I have a deep passion for cinema and visual storytelling—directing short films, writing screenplay drafts, and performing in theatrical productions.
+      </motion.p>
+
+      <motion.div 
+        className={styles.grid}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+      >
+        {/* Card 1: Engineering */}
         <motion.div className={styles.card} variants={fadeInUp}>
-          <div className={styles.cardIcon}>
-            <EngineerIcon />
-          </div>
-          <h4>Backend & System Design</h4>
-          <p>Building scalable APIs, designing database schemas, optimizing queries, ensuring data integrity and security.</p>
+          <span className={styles.cardTitle}>01 / Engineering</span>
+          <h3 className={styles.cardVal}>Backend & Full-Stack</h3>
+          <p className={styles.cardDesc}>
+            Designing clean microservices, building secure databases (PostgreSQL, MongoDB), and scaling cloud applications.
+          </p>
         </motion.div>
 
+        {/* Card 2: CP */}
         <motion.div className={styles.card} variants={fadeInUp}>
-          <div className={styles.cardIcon}>
-            <ProblemSolverIcon />
-          </div>
-          <h4>Problem Solver</h4>
-          <p>Competitive programming expertise (1656 Codeforces rating, 400+ problems solved). Debug production issues with algorithmic precision.</p>
+          <span className={styles.cardTitle}>02 / Algorithmic</span>
+          <h3 className={styles.cardVal}>Problem Solving</h3>
+          <p className={styles.cardDesc}>
+            Active competitive programmer. Codeforces Expert (Max 1656 rating, 400+ problems solved).
+          </p>
         </motion.div>
 
+        {/* Card 3: Cinema */}
         <motion.div className={styles.card} variants={fadeInUp}>
-          <div className={styles.cardIcon}>
-            <CreativeIcon />
-          </div>
-          <h4>Full-Stack Developer</h4>
-          <p>5+ production deployments. MERN, Spring Boot, Next.js. Responsive design, real-world dashboards, and AI integration.</p>
-        </motion.div>
-      </motion.div>
-
-      <motion.div className={styles.details} initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }}>
-        <motion.div className={styles.section} variants={fadeInUp}>
-          <h3>Education</h3>
-          <p><strong>B.Tech </strong></p>
-          <p className={styles.muted}>Delhi Technological University (2023–2027)</p>
-        </motion.div>
-
-        <motion.div className={styles.section} variants={fadeInUp}>
-          <h3>Core Competencies</h3>
-          <div className={styles.competencies}>
-            <div>
-              <strong>Backend:</strong> Node.js, Express.js, Spring Boot, REST APIs, GraphQL, JWT Authentication
-            </div>
-            <div>
-              <strong>Frontend:</strong> React, Angular, Svelte, Next.js, TypeScript, Tailwind CSS, Responsive Design
-            </div>
-            <div>
-              <strong>Databases:</strong> MongoDB, PostgreSQL, MySQL, Firebase
-            </div>
-            <div>
-              <strong>AI & GenAI:</strong> LLMs, Prompt Engineering, LangChain, Fine-tuning, RAG Basics
-            </div>
-            <div>
-              <strong>Deployment:</strong> Docker, Vercel, Netlify, Heroku, Render, AWS
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div className={styles.section} variants={fadeInUp}>
-          <h3>Work Philosophy</h3>
-          <p>
-            Clean code, thoughtful architecture, and relentless attention to detail. I debug with precision (competitive programming rigor), design with empathy (filmmaker's sensibility), and ship with confidence (production experience). Every feature solves a real problem; every line of code earns its place.
+          <span className={styles.cardTitle}>03 / Creative</span>
+          <h3 className={styles.cardVal}>Cinema & Theatre</h3>
+          <p className={styles.cardDesc}>
+            Wrote and directed independent short films. Theatre actor with performances at IIT Bombay and IIT Kanpur.
           </p>
         </motion.div>
       </motion.div>
 
-      <motion.ul className={styles.meta} initial="hidden" animate="visible" variants={fadeInUp}>
-        <li><span>📍</span> Delhi, India</li>
-        <li><span>💻</span> Full Stack Developer, GenAI Engineer</li>
-        <li><span>🎬</span> Also: Filmmaker & Content Creator</li>
-      </motion.ul>
     </div>
   </section>
 );

@@ -5,119 +5,86 @@ import { fadeInUp } from '../utils/motionVariants';
 
 const CompetitiveProgramming = () => (
   <section className={styles.competitiveSection}>
-    <div className={styles.container}>
-      <motion.h2
+    <div className="container">
+      
+      <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
         variants={fadeInUp}
       >
-        Competitive Programming
-      </motion.h2>
+        <span className="section-mono-title">04 / Algorithmic Stats</span>
+        <h2 className={styles.title}>Competitive Practice</h2>
+      </motion.div>
 
       <motion.div
-        className={styles.grid}
+        className={styles.terminal}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
-        variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+        variants={fadeInUp}
       >
-        {/* Codeforces */}
-        <motion.a
-          href="https://codeforces.com/profile/Kratos457"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.card}
-          variants={fadeInUp}
-          whileHover={{ y: -8 }}
-        >
-          <div className={styles.header}>
-            <div className={styles.icon}>⚡</div>
-            <h3>Codeforces</h3>
+        {/* Terminal Header Bar */}
+        <div className={styles.terminalHeader}>
+          <div className={styles.dots}>
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
-          <div className={styles.stats}>
-            <div className={styles.stat}>
-              <span className={styles.label}>Rating</span>
-              <span className={styles.value}>1656</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.label}>Rank</span>
-              <span className={styles.value}>Expert</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.label}>Problems Solved</span>
-              <span className={styles.value}>400+</span>
-            </div>
-          </div>
-          <p className={styles.description}>
-            Competitive programming excellence with strong problem-solving skills across algorithms, data structures, mathematical optimization, and real-world contest strategy.
-          </p>
-          <div className={styles.cta}>
-            View Profile →
-          </div>
-        </motion.a>
+          <span className={styles.host}>mukund@algorithm-engine ~ ssh cp-stats</span>
+          <span>bash 5.2</span>
+        </div>
 
-        {/* LeetCode */}
-        <motion.a
-          href="https://leetcode.com/u/mukundmangal23/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.card}
-          variants={fadeInUp}
-          whileHover={{ y: -8 }}
-        >
-          <div className={styles.header}>
-            <div className={styles.icon}>🎯</div>
-            <h3>LeetCode</h3>
-          </div>
-          <div className={styles.stats}>
-            <div className={styles.stat}>
-              <span className={styles.label}>Problems Solved</span>
-              <span className={styles.value}>150+</span>
+        {/* Platforms Grid */}
+        <div className={styles.statsGrid}>
+          
+          {/* Codeforces Block */}
+          <div className={styles.platformBlock}>
+            <h3 className={styles.platformName}>// Codeforces</h3>
+            <div className={styles.statsRow}>
+              <span className={styles.mainStat}>1656</span>
+              <span className={styles.statUnit}>Rating (EXPERT)</span>
             </div>
-            <div className={styles.stat}>
-              <span className={styles.label}>Consistency</span>
-              <span className={styles.value}>Daily Practice</span>
+            <div className={styles.subList}>
+              <div>Handle // <span>Kratos457</span></div>
+              <div>Problems // <span>400+ Solved</span></div>
+              <div>Standing // <span>Top 10% active contests</span></div>
             </div>
-            <div className={styles.stat}>
-              <span className={styles.label}>Difficulty</span>
-              <span className={styles.value}>Easy, Medium, Hard</span>
-            </div>
+            <a 
+              href="https://codeforces.com/profile/Kratos457"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.ctaLink}
+            >
+              [ view_profile ]
+            </a>
           </div>
-          <p className={styles.description}>
-            Consistent daily practice with focus on system design patterns, advanced algorithms, and interview-ready coding patterns.
-          </p>
-          <div className={styles.cta}>
-            View Profile →
-          </div>
-        </motion.a>
 
-        {/* Total Achievement */}
-        <motion.div
-          className={`${styles.card} ${styles.highlightCard}`}
-          variants={fadeInUp}
-        >
-          <div className={styles.header}>
-            <div className={styles.icon}>🏆</div>
-            <h3>Total Achievement</h3>
-          </div>
-          <div className={styles.totalStats}>
-            <div className={styles.totalStat}>
-              <span className={styles.totalLabel}>Problems Solved</span>
-              <span className={styles.totalValue}>550+</span>
-              <span className={styles.totalDesc}>Across all platforms</span>
+          {/* LeetCode Block */}
+          <div className={styles.platformBlock}>
+            <h3 className={styles.platformName}>// LeetCode</h3>
+            <div className={styles.statsRow}>
+              <span className={styles.mainStat}>200+</span>
+              <span className={styles.statUnit}>Problems Solved</span>
             </div>
+            <div className={styles.subList}>
+              <div>Handle // <span>mukundmangal23</span></div>
+              <div>Focus // <span>Data Structures & Advanced Algorithms</span></div>
+              <div>Status // <span>Consistent solver</span></div>
+            </div>
+            <a 
+              href="https://leetcode.com/u/mukundmangal23/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.ctaLink}
+            >
+              [ view_profile ]
+            </a>
           </div>
-          <ul className={styles.skillsList}>
-            <li>Algorithms & Data Structures</li>
-            <li>Graph Theory & Dynamic Programming</li>
-            <li>System Design & Scalability</li>
-            <li>Problem Decomposition & Optimization</li>
-            <li>Code Quality & Best Practices</li>
-            <li>Real-time Competitive Problem Solving</li>
-          </ul>
-        </motion.div>
+
+        </div>
       </motion.div>
+
     </div>
   </section>
 );

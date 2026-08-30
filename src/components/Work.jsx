@@ -1,150 +1,65 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import styles from '../styles/components/_work.module.scss';
 import { fadeInUp, stagger } from '../utils/motionVariants';
-import client, { urlFor } from '../sanity/client';
-import { AIInterfaceIcon, GlobeIcon, VaultIcon } from './ProjectIcons';
-
-// Work: tries to fetch from Sanity but falls back to hardcoded projects for local dev.
-// Now includes project icons and case study styling.
-const fallbackProjects = [
-  {
-    title: 'CineShelf',
-    slug: 'cineshelf',
-    description: 'GenAI-powered MERN platform with LLM chatbot, JWT auth, and personalized watchlists.',
-    tags: ['React', 'Node.js', 'GenAI', 'MongoDB'],
-    projectLink: 'https://visualcineaste.vercel.app/',
-    codeLink: 'https://github.com/Mukund1729/cineshelf_project',
-    icon: 'ai',
-  },
-  {
-    title: 'TerraAlert',
-    slug: 'terraalert',
-    description: '3D disaster dashboard using Three.js and React Three Fiber for immersive geospatial visualization.',
-    tags: ['Three.js', 'R3F', 'Visualization'],
-    projectLink: 'https://terra-alert-eight.vercel.app/',
-    codeLink: 'https://github.com/Mukund1729/terraalert',
-    icon: 'globe',
-  },
-  {
-    title: 'Secure Banking System',
-    slug: 'secure-banking',
-    description: 'Spring Boot + PostgreSQL system with ACID guarantees and fraud detection pipelines.',
-    tags: ['Spring Boot', 'PostgreSQL', 'Security'],
-    projectLink: 'https://secure-bank123.onrender.com/',
-    codeLink: 'https://github.com/Mukund1729/secure-bank',
-    icon: 'vault',
-  },
-  {
-    title: 'NaukriDunga',
-    slug: 'naukridunga',
-    description: 'Job portal with RBAC, Next.js frontend and MongoDB backend, built for scale and security.',
-    tags: ['Next.js', 'MongoDB', 'RBAC'],
-    projectLink: 'https://github.com/Mukund1729/naukridunga',
-    codeLink: 'https://github.com/Mukund1729/naukridunga',
-    icon: 'ai',
-  },
-  {
-    title: 'MeetMind',
-    slug: 'meetmind',
-    description: 'Full-stack web application that converts audio into accurate transcripts and concise summaries using modern AI APIs.',
-    tags: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'OpenAI', 'AssemblyAI'],
-    projectLink: null,
-    codeLink: 'https://github.com/Mukund1729/meetmind',
-    icon: 'ai',
-  },
-];
-
-const getIconComponent = (iconType) => {
-  switch (iconType) {
-    case 'ai':
-      return <AIInterfaceIcon />;
-    case 'globe':
-      return <GlobeIcon />;
-    case 'vault':
-      return <VaultIcon />;
-    default:
-      return <AIInterfaceIcon />;
-  }
-};
+import projectsData from '../utils/projectsData';
 
 const Work = () => {
-  const [projects, setProjects] = useState([]);
-
-  const getIconComponent = (iconType) => {
-    switch (iconType) {
-      case 'ai':
-        return <AIInterfaceIcon />;
-      case 'globe':
-        return <GlobeIcon />;
-      case 'vault':
-        return <VaultIcon />;
-      default:
-        return <AIInterfaceIcon />;
-    }
-  };
-
-  useEffect(() => {
-    let mounted = true;
-    const query = '*[_type == "project"] | order(order asc) {title,slug,description,tags,cover}';
-
-    client
-      .fetch(query)
-      .then((data) => {
-        if (!mounted) return;
-        if (data && data.length) setProjects(data);
-        else setProjects(fallbackProjects);
-      })
-      .catch(() => {
-        if (mounted) setProjects(fallbackProjects);
-      });
-
-    return () => { mounted = false; };
-  }, []);
+  // Filter for secondary projects (other builds)
+  const secondaryProjects = projectsData.filter(p => !p.primary);
 
   return (
-    <section id="work" className={styles.work}>
-      <div className={styles.container}>
-        <motion.h2 initial="hidden" animate="visible" variants={fadeInUp}>Selected Work</motion.h2>
+    <section id="other-builds" className={styles.work}>
+      <div className="container">
+        
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          variants={fadeInUp}
+        >
+          <span className="section-mono-title">02 / Other Builds</span>
+          <h2 className={styles.title}>Other Creations</h2>
+        </motion.div>
 
-        <motion.div className={styles.grid} initial="hidden" animate="visible" variants={stagger}>
-          {projects.map((p, idx) => (
-            <motion.article key={p.slug || p.title} className={styles.card} variants={fadeInUp} custom={idx + 1}>
-              <div className={styles.cardIcon}>
-                {getIconComponent(p.icon)}
+        <motion.div 
+          className={styles.grid}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          variants={stagger}
+        >
+          {secondaryProjects.map((project, idx) => (
+            <motion.article 
+              key={project.title} 
+              className={styles.card} 
+              variants={fadeInUp}
+              custom={idx + 1}
+            >
+              <div>
+                <h3>{project.title}</h3>
+                <p className={styles.desc}>{project.description}</p>
               </div>
 
-              <div className={styles.cardHead}>
-                <h3>{p.title}</h3>
+              <div>
                 <div className={styles.tags}>
-                  {(p.tags || []).map((t) => (
+                  {(project.tech || []).map((t) => (
                     <span key={t} className={styles.tag}>{t}</span>
                   ))}
                 </div>
-              </div>
 
-              {p.cover && (
-                <div className={styles.cover}>
-                  {typeof p.cover === 'string' ? (
-                    <img src={p.cover} alt={p.title} />
-                  ) : (
-                    <img src={urlFor(p.cover).width(800).url()} alt={p.title} />
+                <div className={styles.actions}>
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer">
+                      [ Code ]
+                    </a>
+                  )}
+                  {project.live && (
+                    <a href={project.live} target="_blank" rel="noopener noreferrer">
+                      [ Live ]
+                    </a>
                   )}
                 </div>
-              )}
-
-              <p className={styles.desc}>{p.description}</p>
-
-              <div className={styles.actions}>
-                {p.projectLink && (
-                  <a href={p.projectLink} className={`${styles.cta} ${styles.primary}`} target="_blank" rel="noopener noreferrer">Live</a>
-                )}
-                {p.codeLink && (
-                  <a href={p.codeLink} className={styles.cta} target="_blank" rel="noopener noreferrer">Code</a>
-                )}
-                {!p.projectLink && (
-                  <a href={`/projects/${p.slug || ''}`} className={styles.cta}>View</a>
-                )}
               </div>
             </motion.article>
           ))}

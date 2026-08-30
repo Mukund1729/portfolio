@@ -3,57 +3,80 @@ import { motion } from 'framer-motion';
 import styles from '../styles/components/_achievements.module.scss';
 import { fadeInUp } from '../utils/motionVariants';
 
-const achievements = [
+const achievementsList = [
   {
     title: 'Codeforces Expert',
-    subtitle: 'Competitive Programming',
-    detail: 'Solved 400+ problems with a rating of 1656 | Handle: kratos457'
+    description: 'Achieved max rating of 1656. Solved 400+ algorithmic problems.',
+    category: 'Competitive'
   },
   {
-    title: '2nd Runner Up',
-    subtitle: 'Chill-O-Mania Hackathon',
-    detail: 'Secured 3rd place out of 15+ teams at IEEE TechFest, 2025'
+    title: 'LeetCode practice',
+    description: 'Solved 200+ interview-grade algorithm problems.',
+    category: 'Competitive'
   },
   {
-    title: 'Full-Stack Projects',
-    subtitle: 'Real-World Deployment',
-    detail: 'Developed and deployed 5+ production projects with live dashboards and responsive UX'
+    title: '3rd Place out of 15+ Teams',
+    description: 'Chill-O-Mania Hackathon, Invictus TechFest IEEE 2025.',
+    category: 'Hackathon'
   },
   {
-    title: 'Film Direction & Performance',
-    subtitle: 'Arts & Media',
-    detail: 'Directed and performed in plays at prestigious institutes including AIIMS and IIT-B'
+    title: 'Theatre Performings',
+    description: 'Performed with Pratibimb Dramatics Society at AIIMS, IIT Kanpur, and IIT Bombay (Mood Indigo).',
+    category: 'Creative'
   },
   {
-    title: 'Content Creator',
-    subtitle: 'Technical Writing',
-    detail: 'Authored and published 15+ articles on tech, software development, and film analysis on Medium'
+    title: 'Independent Filmmaking',
+    description: 'Directed, wrote, and produced independent short films from screenplay to final edit.',
+    category: 'Creative'
   },
   {
-    title: 'AI Integration Expertise',
-    subtitle: 'Generative AI',
-    detail: 'Built real-world AI-powered applications using LLMs and prompt engineering'
+    title: 'Technical & Film Writer',
+    description: 'Published 15+ articles analyzing software and films on Medium.',
+    category: 'Writing'
+  },
+  {
+    title: '8+ Public Software Projects',
+    description: 'Open-sourced multiple projects spanning distributed judge architectures, secure banking platforms, and RAG pipelines.',
+    category: 'Code'
   }
 ];
 
 const Achievements = () => (
   <section id="achievements" className={styles.achievements}>
-    <div className={styles.inner}>
-      <motion.h2 initial="hidden" animate="visible" variants={fadeInUp}>Achievements & Milestones</motion.h2>
-      <motion.p className={styles.lead} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.1 } }}>
-        Competitive excellence, creative pursuits, and real-world impact.
-      </motion.p>
+    <div className="container">
+      
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={fadeInUp}
+      >
+        <span className="section-mono-title">06 / Personal Records</span>
+        <h2 className={styles.title}>Achievements</h2>
+      </motion.div>
 
-      <motion.div className={styles.grid} initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.06 } } }}>
-        {achievements.map((ach, idx) => (
-          <motion.div key={idx} className={styles.card} variants={fadeInUp}>
-            <div className={styles.number}>{String(idx + 1).padStart(2, '0')}</div>
-            <h3>{ach.title}</h3>
-            <p className={styles.subtitle}>{ach.subtitle}</p>
-            <p className={styles.detail}>{ach.detail}</p>
+      <div className={styles.list}>
+        {achievementsList.map((ach, idx) => (
+          <motion.div 
+            key={idx} 
+            className={styles.item}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-50px' }}
+            variants={fadeInUp}
+            custom={idx}
+          >
+            <div className={styles.detailsBlock}>
+              <h3 className={styles.achTitle}>{ach.title}</h3>
+              <p className={styles.achDesc}>{ach.description}</p>
+            </div>
+            <span className={styles.categoryMono}>
+              // {ach.category}
+            </span>
           </motion.div>
         ))}
-      </motion.div>
+      </div>
+
     </div>
   </section>
 );
