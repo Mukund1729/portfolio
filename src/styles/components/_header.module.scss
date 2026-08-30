@@ -1,15 +1,13 @@
 .header {
-  padding: 1rem 0;
+  padding: 1.2rem 0;
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(7, 7, 18, 0.95);
+  z-index: 100;
+  background: rgba(8, 8, 10, 0.8);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.header::before {
-  display: none;
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
 }
 
 .inner {
@@ -18,202 +16,92 @@
   padding: 0 2rem;
   display: flex;
   align-items: center;
-  gap: 2rem;
-  position: relative;
-  z-index: 2;
-}
-
-.logo {
-  flex-shrink: 0;
-}
-
-.logoImg {
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border-radius: 8px;
-  
-  &:hover {
-    transform: scale(1.05);
-    filter: drop-shadow(0 0 12px rgba(6, 182, 212, 0.4));
-  }
+  justify-content: space-between;
 }
 
 .title {
-  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
 
-  h1 {
-    margin: 0;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+.logoText {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--accent);
   }
 }
 
 .nav {
   display: flex;
-  gap: 1.5rem;
-  margin: 0;
-  list-style: none;
-  flex: 1;
-  justify-content: center;
+  gap: 2rem;
+  align-items: center;
 
   a {
     color: var(--muted);
     text-decoration: none;
+    font-size: 0.85rem;
     font-weight: 500;
-    font-size: 0.9rem;
     transition: color 0.2s ease;
-    position: relative;
-
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent-1);
-      transition: width 0.3s ease;
-    }
 
     &:hover {
       color: var(--text);
-      
-      &::after {
-        width: 100%;
-      }
     }
   }
 }
 
-.heroActions {
+.resumeContainer {
   display: flex;
-  gap: 0.75rem;
-  margin: 0;
-  flex-shrink: 0;
+  align-items: center;
 }
 
-.btn {
-  padding: 0.5rem 1.2rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text);
+.resumeLink {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
   text-decoration: none;
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  background: transparent;
-  white-space: nowrap;
+  transition: opacity 0.2s ease;
+  letter-spacing: 0.05em;
 
-  &.primary {
-    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-    border: 0;
-    color: #031026;
-    box-shadow: 0 4px 16px rgba(6, 182, 212, 0.2);
-
-    &:hover {
-      box-shadow: 0 6px 24px rgba(6, 182, 212, 0.3);
-      transform: translateY(-1px);
-    }
-  }
-
-  &:not(.primary):hover {
-    border-color: rgba(6, 182, 212, 0.4);
-    background: rgba(6, 182, 212, 0.04);
-  }
-}
-
-@media (max-width: 1024px) {
-  .inner {
-    gap: 1.25rem;
-    padding: 0 1.5rem;
-  }
-
-  .nav {
-    gap: 1.25rem;
-
-    a {
-      font-size: 0.88rem;
-    }
+  &:hover {
+    opacity: 0.8;
   }
 }
 
 @media (max-width: 768px) {
   .header {
-    padding: 0.8rem 0;
+    padding: 1rem 0;
   }
 
   .inner {
-    gap: 0.75rem;
-    padding: 0 1rem;
-  }
-
-  .logo {
-    flex-shrink: 0;
-  }
-
-  .logoImg {
-    width: 40px;
-    height: 40px;
-  }
-
-  .title h1 {
-    font-size: 0.95rem;
+    padding: 0 1.25rem;
   }
 
   .nav {
-    gap: 0.75rem;
-    display: flex;
-
+    gap: 1rem;
+    
     a {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
   }
 
-  .heroActions {
-    gap: 0.5rem;
-  }
-
-  .btn {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.78rem;
+  .resumeLink {
+    font-size: 0.75rem;
   }
 }
 
 @media (max-width: 480px) {
-  .header {
-    padding: 0.6rem 0;
-  }
-
-  .inner {
-    gap: 0.5rem;
-    padding: 0 0.8rem;
-  }
-
-  .logoImg {
-    width: 36px;
-    height: 36px;
-  }
-
-  .title h1 {
-    font-size: 0.9rem;
-  }
-
   .nav {
-    gap: 0.6rem;
-    display: flex;
-
-    a {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.4rem;
-    }
+    display: none; /* Hide standard nav links on tiny devices to prevent crowding */
   }
 
-  .btn {
-    padding: 0.45rem 0.8rem;
-    font-size: 0.72rem;
+  .logoText {
+    font-size: 0.85rem;
   }
 }

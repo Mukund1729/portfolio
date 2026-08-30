@@ -5,125 +5,75 @@ import { fadeInUp } from '../utils/motionVariants';
 import FloatingCube from './FloatingCube';
 
 const Hero = () => (
-  <section className={styles.hero} style={{ 
-      position: 'relative', 
-      overflow: 'hidden', 
-      // 1. HEIGHT: 'auto' rakha hai taaki extra white space na bane
-      minHeight: 'auto', 
-      display: 'flex', 
-      alignItems: 'flex-start', 
-      justifyContent: 'center',
-      // 2. TOP SPACING: Navbar se thoda door
-      paddingTop: '100px',    
-      // 3. BOTTOM SPACING: Ye wo "minimum gap" hai jo aapko chahiye (Stats section se pehle)
-      paddingBottom: '100px'  
-  }}>
-    
-    <div className={styles.container} style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        justifyContent: 'center', 
-        gap: '2rem', 
-        width: '100%',
-        maxWidth: '1100px', 
-        margin: '0 auto',
-        padding: '0 20px',
-        flexWrap: 'wrap-reverse' 
-    }}>
+  <section className={styles.hero}>
+    <div className={`container ${styles.container}`}>
       
-      {/* LEFT SIDE: Text Content */}
+      {/* LEFT COLUMN: Identity & Brief Intro */}
       <motion.div
-        className={styles.content}
+        className={styles.left}
         initial="hidden"
         animate="visible"
-        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-        style={{ 
-            flex: '1 1 450px', 
-            textAlign: 'left', 
-            zIndex: 10 
-        }} 
+        variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
       >
-        
-        {/* Headline */}
-        <motion.h1 
-            variants={fadeInUp} 
-            custom={1} 
-            style={{ 
-                fontSize: 'clamp(2rem, 3vw, 2.8rem)', // Text size compact rakha hai
-                fontWeight: '800',
-                lineHeight: '1.2', 
-                color: 'white',
-                marginBottom: '0.8rem'
-            }}
-        >
-          I build production-ready <br />
-          <span style={{ 
-              background: 'linear-gradient(to right, #60a5fa, #22d3ee)', 
-              WebkitBackgroundClip: 'text', 
-              WebkitTextFillColor: 'transparent' 
-          }}>
-            web & AI systems.
-          </span>
+        <motion.h1 className={styles.name} variants={fadeInUp}>
+          Mukund Mangal
         </motion.h1>
-
-        {/* Sub-headline */}
-        <motion.p 
-            variants={fadeInUp} 
-            custom={2} 
-            style={{ 
-                color: '#94a3b8', 
-                fontSize: '0.95rem', 
-                maxWidth: '450px', 
-                lineHeight: '1.6',
-                marginBottom: '1.5rem'
-            }}
-        >
-          Full Stack Developer & GenAI Engineer specializing in <strong style={{color: '#e2e8f0'}}>MERN</strong>, <strong style={{color: '#e2e8f0'}}>Spring Boot</strong>, and <strong style={{color: '#e2e8f0'}}>LLM-powered products</strong>.
+        
+        <motion.p className={styles.titleLine} variants={fadeInUp}>
+          Software Developer · Builder · Filmmaker
         </motion.p>
 
-        {/* Buttons */}
-        <motion.div variants={fadeInUp} custom={4} style={{ display: 'flex', gap: '1rem' }}>
-          <a href="#featured-projects" style={{
-              background: 'linear-gradient(to right, #3b82f6, #06b6d4)',
-              color: 'white',
-              padding: '10px 24px',
-              borderRadius: '8px',
-              fontWeight: '600',
-              textDecoration: 'none',
-              fontSize: '0.9rem'
-          }}>
-            View Projects
-          </a>
-          <a href="mailto:mukundmangal2173@gmail.com" style={{
-              background: 'transparent',
-              color: '#e2e8f0',
-              padding: '10px 24px',
-              borderRadius: '8px',
-              fontWeight: '600',
-              textDecoration: 'none',
-              border: '1px solid #334155',
-              fontSize: '0.9rem'
-          }}>
-            Contact Me
-          </a>
+        <motion.p className={styles.intro} variants={fadeInUp}>
+          I build software across backend systems, full-stack products and applied AI. Outside code, I make films.
+        </motion.p>
+
+        {/* Action & Profile Links */}
+        <motion.div className={styles.linksMono} variants={fadeInUp}>
+          <a href="#work">View Work</a>
+          <a href="https://github.com/Mukund1729" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/mukund-mangal-1a9274283" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        </motion.div>
+
+        {/* Location & SDE Intern Status */}
+        <motion.div className={styles.metaMono} variants={fadeInUp}>
+          <div><span>Location</span> // Delhi, India</div>
+          <div><span>Education</span> // B.Tech Civil Engineering — DTU</div>
+          <div><span>Currently</span> // Software Development Engineer Intern @ Red Hat</div>
         </motion.div>
       </motion.div>
 
-      {/* RIGHT SIDE: 3D Object */}
+      {/* CENTER COLUMN: 3D Visual Centerpiece */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        className={styles.center}
+        initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, delay: 0.2 }}
-        style={{ 
-            flex: '0 0 350px', 
-            height: '350px',   
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            position: 'relative'
-        }}
+        transition={{ duration: 1.2, ease: 'easeOut' }}
       >
         <FloatingCube />
+      </motion.div>
+
+      {/* RIGHT COLUMN: Monospaced Editorial Context (Desktop only) */}
+      <motion.div
+        className={styles.right}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+      >
+        <div className={styles.contextBlock}>
+          <div className={styles.label}>Focus</div>
+          <div className={styles.val}>Backend Systems<br />Applied AI & RAG<br />Cinematography</div>
+        </div>
+
+        <div className={styles.contextBlock}>
+          <div className={styles.label}>Competitive</div>
+          <div className={styles.val}>Codeforces Expert (1656)<br />LeetCode 200+ Solved</div>
+        </div>
+
+        <div className={styles.contextBlock}>
+          <div className={styles.label}>Index</div>
+          <div className={styles.val}>M. Mangal // Vol. 2.0<br />Delhi Technological Univ.</div>
+        </div>
       </motion.div>
 
     </div>

@@ -6,53 +6,55 @@ import { EffectComposer, Bloom } from '@react-three/postprocessing';
 function CyberCore() {
   const meshRef = useRef();
   
-  // Slower, more stable rotation
+  // Slow, steady rotation
   useFrame((state, delta) => {
-    meshRef.current.rotation.x -= delta * 0.1;
-    meshRef.current.rotation.y -= delta * 0.15;
+    if (meshRef.current) {
+      meshRef.current.rotation.x -= delta * 0.08;
+      meshRef.current.rotation.y -= delta * 0.12;
+    }
   });
 
   return (
     <group ref={meshRef}>
-      {/* 1. Inner Nucleus (Small & Glowing) */}
-      <mesh scale={0.5}>
+      {/* 1. Inner Nucleus (Warm cinematic orange core) */}
+      <mesh scale={0.45}>
         <dodecahedronGeometry args={[1, 0]} /> 
         <meshStandardMaterial 
-            color="#0ea5e9" 
-            emissive="#22d3ee"
-            emissiveIntensity={2} // Reduced slightly to prevent whiteout
-            toneMapped={false}
+          color="#e25822" 
+          emissive="#ff4500"
+          emissiveIntensity={1.2} 
+          toneMapped={false}
         />
       </mesh>
 
-      {/* 2. Glass Shell (Darker & Less Reflective) */}
-      <mesh scale={1.1}> 
+      {/* 2. Glass Shell (Refractive Dark Charcoal Glass) */}
+      <mesh scale={1.05}> 
         <icosahedronGeometry args={[1, 0]} /> 
         <MeshTransmissionMaterial
-            backside
-            backsideThickness={1}
-            thickness={0.5}
-            roughness={0.2}       // Increased roughness to stop the "Mirror" look
-            transmission={0.95}
-            ior={1.5}
-            chromaticAberration={0.2}
-            anisotropy={1}
-            distortion={0.2}
-            distortionScale={0.3}
-            temporalDistortion={0.1}
-            color="#172554"       // Very Dark Blue
-            bg="#020617"
+          backside
+          backsideThickness={0.8}
+          thickness={0.4}
+          roughness={0.15}
+          transmission={0.95}
+          ior={1.4}
+          chromaticAberration={0.15}
+          anisotropy={0.5}
+          distortion={0.15}
+          distortionScale={0.2}
+          temporalDistortion={0.05}
+          color="#1c1917" // Stone charcoal dark tint
+          bg="#08080a"
         />
       </mesh>
       
-      {/* 3. Wireframe (Closer to the shell) */}
-      <mesh scale={1.5}>
+      {/* 3. Wireframe (Delicate, low opacity outer mesh) */}
+      <mesh scale={1.4}>
         <icosahedronGeometry args={[1, 1]} />
         <meshBasicMaterial 
-          color="#3b82f6" 
+          color="#e25822" 
           wireframe 
           transparent 
-          opacity={0.1} 
+          opacity={0.08} 
         />
       </mesh>
     </group>
@@ -62,41 +64,40 @@ function CyberCore() {
 const FloatingCube = () => {
   return (
     <div style={{ width: '100%', height: '100%' }}>
-      <Canvas gl={{ alpha: true, antialias: false }} dpr={[1, 2]}>
+      <Canvas gl={{ alpha: true, antialias: false }} dpr={[1, 1.5]}>
         
-        {/* Camera moved back to Z: 7 to make object look smaller */}
-        <PerspectiveCamera makeDefault position={[0, 0, 7]} fov={30} />
+        <PerspectiveCamera makeDefault position={[0, 0, 7.5]} fov={28} />
         
-        {/* Soft Ambient Light */}
-        <ambientLight intensity={0.5} />
+        {/* Soft lighting */}
+        <ambientLight intensity={0.4} />
         
-        {/* Side Light (Instead of Top) to prevent white glare on top face */}
-        <spotLight position={[5, 0, 5]} angle={0.2} penumbra={1} intensity={5} color="#3b82f6" />
-        <pointLight position={[-5, -2, -5]} intensity={2} color="#06b6d4" />
+        {/* Warm accents rather than cyber cyan */}
+        <spotLight position={[5, 2, 5]} angle={0.25} penumbra={1} intensity={6} color="#e25822" />
+        <pointLight position={[-5, -2, -5]} intensity={3} color="#ffa17a" />
 
-        <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
-            <CyberCore />
+        <Float speed={1.2} rotationIntensity={0.3} floatIntensity={0.3}>
+          <CyberCore />
         </Float>
         
+        {/* Monochromatic warm particles, lower count for elegance and performance */}
         <Sparkles 
-            count={30} 
-            scale={4} 
-            size={2} 
-            speed={0.3} 
-            opacity={0.4} 
-            color="#60a5fa" 
+          count={15} 
+          scale={3.5} 
+          size={1.5} 
+          speed={0.2} 
+          opacity={0.3} 
+          color="#ffb84d" 
         />
         
-        {/* Very low environment intensity to keep it dark */}
-        <Environment preset="city" environmentIntensity={0.1} />
+        <Environment preset="city" environmentIntensity={0.08} />
 
         <EffectComposer disableNormalPass>
-            <Bloom 
-                luminanceThreshold={1.2} 
-                mipmapBlur 
-                intensity={0.8} 
-                radius={0.4} 
-            />
+          <Bloom 
+            luminanceThreshold={1.4} 
+            mipmapBlur 
+            intensity={0.4} 
+            radius={0.3} 
+          />
         </EffectComposer>
 
       </Canvas>
