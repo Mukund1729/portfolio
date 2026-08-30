@@ -5,18 +5,18 @@ import { fadeInUp } from '../utils/motionVariants';
 
 const courseCategories = [
   {
-    category: 'Core Computer Science',
+    category: 'Computing',
     courses: [
       'Data Structures & Algorithms',
       'Database Management Systems',
       'Object Oriented Programming',
       'Software Engineering',
-      'Operating System Design',
+      'Operating Systems',
       'Computer Networks'
     ]
   },
   {
-    category: 'Mathematics & Fundamentals',
+    category: 'Mathematics',
     courses: [
       'Scientific Calculation',
       'Linear Algebra',
@@ -28,27 +28,31 @@ const courseCategories = [
 
 const Courses = () => (
   <section id="courses" className={styles.courses}>
-    <div className={styles.inner}>
-      <motion.h2 initial="hidden" animate="visible" variants={fadeInUp}>Key Courses Taken</motion.h2>
-      <motion.p className={styles.lead} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.1 } }}>
-        Foundation and specialized knowledge from Delhi Technological University.
-      </motion.p>
+    <div className="container">
+      
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={fadeInUp}
+      >
+        <span className="section-mono-title">07 / Academics</span>
+        <h2 className={styles.title}>Key Courses</h2>
+      </motion.div>
 
-      <motion.div className={styles.grid} initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }}>
+      <div className={styles.grid}>
         {courseCategories.map((cat) => (
-          <motion.div key={cat.category} className={styles.category} variants={fadeInUp}>
-            <h3>{cat.category}</h3>
+          <div key={cat.category} className={styles.category}>
+            <h3 className={styles.categoryName}>// {cat.category}</h3>
             <ul className={styles.courseList}>
               {cat.courses.map((course) => (
-                <li key={course}>
-                  <span className={styles.bullet}>•</span>
-                  {course}
-                </li>
+                <li key={course}>{course}</li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
+
     </div>
   </section>
 );
