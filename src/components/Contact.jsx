@@ -6,8 +6,8 @@ import { fadeInUp } from '../utils/motionVariants';
 const contactLinks = [
   {
     label: 'Email',
-    val: 'mukundmangal2173@gmail.com',
-    href: 'mailto:mukundmangal2173@gmail.com'
+    val: 'mukundmangal_23ce078@dtu.ac.in',
+    href: 'mailto:mukundmangal_23ce078@dtu.ac.in'
   },
   {
     label: 'GitHub',

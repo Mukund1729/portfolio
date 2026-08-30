@@ -11,44 +11,12 @@
   color: var(--text);
 }
 
-.terminal {
+.statsContainer {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 2rem;
+  padding: 2.5rem;
   font-family: var(--font-mono);
-}
-
-.terminalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 1rem;
-  margin-bottom: 2rem;
-  font-size: 0.75rem;
-  color: var(--muted);
-  flex-wrap: wrap;
-  gap: 0.5rem;
-
-  .dots {
-    display: flex;
-    gap: 0.4rem;
-    span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--border-hover);
-      &:nth-child(1) { background: #f87171; }
-      &:nth-child(2) { background: #fbbf24; }
-      &:nth-child(3) { background: #34d399; }
-    }
-  }
-
-  .host {
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
 }
 
 .statsGrid {
@@ -131,7 +99,7 @@
     padding: 4rem 0;
   }
 
-  .terminal {
+  .statsContainer {
     padding: 1.25rem;
   }
 }

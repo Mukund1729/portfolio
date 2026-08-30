@@ -18,23 +18,12 @@ const CompetitiveProgramming = () => (
       </motion.div>
 
       <motion.div
-        className={styles.terminal}
+        className={styles.statsContainer}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
         variants={fadeInUp}
       >
-        {/* Terminal Header Bar */}
-        <div className={styles.terminalHeader}>
-          <div className={styles.dots}>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <span className={styles.host}>mukund@algorithm-engine ~ ssh cp-stats</span>
-          <span>bash 5.2</span>
-        </div>
-
         {/* Platforms Grid */}
         <div className={styles.statsGrid}>
           
@@ -68,12 +57,12 @@ const CompetitiveProgramming = () => (
               <span className={styles.statUnit}>Problems Solved</span>
             </div>
             <div className={styles.subList}>
-              <div>Handle // <span>mukundmangal23</span></div>
+              <div>Handle // <span>Kratos_457</span></div>
               <div>Focus // <span>Data Structures & Advanced Algorithms</span></div>
               <div>Status // <span>Consistent solver</span></div>
             </div>
             <a 
-              href="https://leetcode.com/u/mukundmangal23/"
+              href="https://leetcode.com/u/Kratos_457/"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.ctaLink}

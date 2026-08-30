@@ -24,7 +24,7 @@ const Hero = () => (
         </motion.p>
 
         <motion.p className={styles.intro} variants={fadeInUp}>
-          I build software across backend systems, full-stack products and applied AI. Outside code, I make films.
+          I build software across backend systems, full-stack products, and applied AI. Outside of engineering, I write and direct independent films.
         </motion.p>
 
         {/* Action & Profile Links */}
@@ -38,12 +38,12 @@ const Hero = () => (
         {/* Location & SDE Intern Status */}
         <motion.div className={styles.metaMono} variants={fadeInUp}>
           <div><span>Location</span> // Delhi, India</div>
-          <div><span>Education</span> // B.Tech Civil Engineering — DTU</div>
+          <div><span>Education</span> // B.Tech Civil Engineering (Minor in CSE) — DTU</div>
           <div><span>Currently</span> // Software Development Engineer Intern @ Red Hat</div>
         </motion.div>
       </motion.div>
 
-      {/* CENTER COLUMN: 3D Visual Centerpiece */}
+      {/* RIGHT COLUMN: 3D Visual Centerpiece */}
       <motion.div
         className={styles.center}
         initial={{ opacity: 0, scale: 0.95 }}
@@ -51,29 +51,6 @@ const Hero = () => (
         transition={{ duration: 1.2, ease: 'easeOut' }}
       >
         <FloatingCube />
-      </motion.div>
-
-      {/* RIGHT COLUMN: Monospaced Editorial Context (Desktop only) */}
-      <motion.div
-        className={styles.right}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-      >
-        <div className={styles.contextBlock}>
-          <div className={styles.label}>Focus</div>
-          <div className={styles.val}>Backend Systems<br />Applied AI & RAG<br />Cinematography</div>
-        </div>
-
-        <div className={styles.contextBlock}>
-          <div className={styles.label}>Competitive</div>
-          <div className={styles.val}>Codeforces Expert (1656)<br />LeetCode 200+ Solved</div>
-        </div>
-
-        <div className={styles.contextBlock}>
-          <div className={styles.label}>Index</div>
-          <div className={styles.val}>M. Mangal // Vol. 2.0<br />Delhi Technological Univ.</div>
-        </div>
       </motion.div>
 
     </div>

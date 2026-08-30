@@ -14,8 +14,8 @@ const projectsData = [
       'Developed real-time leaderboards using Redis Sorted Sets and Socket.io for instant score updates.',
       'Integrated GPT-4o API for automated code reviews and pgvector with a 0.95 cosine similarity threshold for semantic plagiarism detection.'
     ],
-    github: 'https://github.com/Mukund1729',
-    live: null,
+    github: 'https://github.com/Mukund1729/CodeArena',
+    live: 'https://codearena-oj.onrender.com/',
     primary: true
   },
   {
@@ -31,7 +31,7 @@ const projectsData = [
       'Evaluated system performance using LangSmith, achieving a 95.6% retrieval hit rate and 100% generation faithfulness.',
       'Packaged the client-side as a Chrome/Edge browser extension and containerized the FastAPI backend with Docker.'
     ],
-    github: 'https://github.com/Mukund1729',
+    github: 'https://github.com/Mukund1729/site-extension-rag',
     live: null,
     primary: true
   },
