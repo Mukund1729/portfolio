@@ -26,8 +26,8 @@ const contactLinks = [
   },
   {
     label: 'LeetCode',
-    val: 'leetcode.com/u/mukundmangal23/',
-    href: 'https://leetcode.com/u/mukundmangal23/'
+    val: 'leetcode.com/u/Kratos_457/',
+    href: 'https://leetcode.com/u/Kratos_457/'
   }
 ];
 
